@@ -11,6 +11,7 @@ namespace {
 
 struct PaletteColor
 {
+    std::string name; // marked for translation, translated when shown
     int r;
     int g;
     int b;
@@ -19,15 +20,25 @@ struct PaletteColor
 constexpr int palette_columns = 6;
 
 // Basic filament colors, in the order they appear in the grid (row by row).
-constexpr std::array<PaletteColor, 24> palette_colors{{
-    {0xFF, 0xFF, 0xFF}, {0xBF, 0xBF, 0xBF}, {0x80, 0x80, 0x80}, {0x40, 0x40, 0x40}, {0x00, 0x00, 0x00}, {0xF2, 0xE6, 0xCC},
-    {0xE5, 0x39, 0x35}, {0x8E, 0x1B, 0x1B}, {0xFA, 0x68, 0x31}, {0xFB, 0x8C, 0x00}, {0xFD, 0xD8, 0x35}, {0xD4, 0xAF, 0x37},
-    {0x9C, 0xCC, 0x65}, {0x43, 0xA0, 0x47}, {0x1B, 0x5E, 0x20}, {0x00, 0xAC, 0xC1}, {0x29, 0xB6, 0xF6}, {0x1E, 0x5F, 0xD8},
-    {0x0D, 0x2A, 0x6B}, {0x8E, 0x24, 0xAA}, {0xD8, 0x1B, 0x60}, {0xF4, 0x8F, 0xB1}, {0x6D, 0x4C, 0x41}, {0xD7, 0xB9, 0x8E},
-}};
+const std::array<PaletteColor, 24>& palette_colors()
+{
+    using Biz::L;
+    static const std::array<PaletteColor, 24> colors{{
+        {L("White"), 0xFF, 0xFF, 0xFF}, {L("Light gray"), 0xBF, 0xBF, 0xBF}, {L("Gray"), 0x80, 0x80, 0x80},
+        {L("Dark gray"), 0x40, 0x40, 0x40}, {L("Black"), 0x00, 0x00, 0x00}, {L("Natural"), 0xF2, 0xE6, 0xCC},
+        {L("Red"), 0xE5, 0x39, 0x35}, {L("Dark red"), 0x8E, 0x1B, 0x1B}, {L("Prusa orange"), 0xFA, 0x68, 0x31},
+        {L("Orange"), 0xFB, 0x8C, 0x00}, {L("Yellow"), 0xFD, 0xD8, 0x35}, {L("Gold"), 0xD4, 0xAF, 0x37},
+        {L("Lime"), 0x9C, 0xCC, 0x65}, {L("Green"), 0x43, 0xA0, 0x47}, {L("Dark green"), 0x1B, 0x5E, 0x20},
+        {L("Turquoise"), 0x00, 0xAC, 0xC1}, {L("Light blue"), 0x29, 0xB6, 0xF6}, {L("Blue"), 0x1E, 0x5F, 0xD8},
+        {L("Dark blue"), 0x0D, 0x2A, 0x6B}, {L("Violet"), 0x8E, 0x24, 0xAA}, {L("Magenta"), 0xD8, 0x1B, 0x60},
+        {L("Pink"), 0xF4, 0x8F, 0xB1}, {L("Brown"), 0x6D, 0x4C, 0x41}, {L("Beige"), 0xD7, 0xB9, 0x8E},
+    }};
+    return colors;
+}
 
 constexpr float swatch_size    = 26.f;
 constexpr float swatch_spacing = 6.f;
+constexpr float back_button_height = 32.f; // "back to palette" button above the color wheel
 
 bool is_same_color(const float rgb[4], const PaletteColor& color)
 {
@@ -72,6 +83,13 @@ void ColorPicker::render(const Vec2f& pos, const Vec2f& size)
 
 void ColorPicker::render_wheel()
 {
+    if (m_palette_mode) {
+        if (ImGui::Button(Biz::_u8L("Back to palette").c_str(), ImVec2(-FLT_MIN, 0.f))) {
+            show_palette();
+        }
+        ImGui::Spacing();
+    }
+
     ImGuiStyle& style = ImGui::GetStyle();
     ImGui::PushStyleVar(
         ImGuiStyleVar_ItemSpacing,
@@ -96,8 +114,9 @@ void ColorPicker::render_palette()
 {
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(swatch_spacing, swatch_spacing));
 
-    for (int i = 0; i < int(palette_colors.size()); ++i) {
-        const PaletteColor& color = palette_colors[i];
+    const auto& colors = palette_colors();
+    for (int i = 0; i < int(colors.size()); ++i) {
+        const PaletteColor& color = colors[i];
         if (i % palette_columns != 0) {
             ImGui::SameLine();
         }
@@ -111,7 +130,7 @@ void ColorPicker::render_palette()
             ImVec2(swatch_size, swatch_size)
         );
         if (ImGui::IsItemHovered()) {
-            ImGui::SetTooltip("#%02X%02X%02X", color.r, color.g, color.b);
+            ImGui::SetTooltip("%s  #%02X%02X%02X", Biz::_u8(color.name).c_str(), color.r, color.g, color.b);
         }
         if (is_same_color(m_data, color)) {
             ImGui::GetWindowDrawList()
@@ -197,9 +216,9 @@ bool ColorPicker::wheel_visible() const
 Vec2f ColorPicker::get_item_size()
 {
     if (wheel_visible()) {
-        return {200, 240};
+        return {200, m_palette_mode ? 240 + back_button_height : 240};
     }
-    const int rows = (int(palette_colors.size()) + palette_columns - 1) / palette_columns;
+    const int rows = (int(palette_colors().size()) + palette_columns - 1) / palette_columns;
     return {200, rows * (swatch_size + swatch_spacing) + 40};
 }
 
