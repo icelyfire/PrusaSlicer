@@ -29766,3 +29766,63 @@ msgstr "errore zlib %d"
 #: ../src/richtext/richtextbulletspage.cpp:288
 msgid "~"
 msgstr "~"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Light gray"
+msgstr "Grigio chiaro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Dark gray"
+msgstr "Grigio scuro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Natural"
+msgstr "Naturale"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Dark red"
+msgstr "Rosso scuro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Prusa orange"
+msgstr "Arancio Prusa"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Gold"
+msgstr "Oro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Dark green"
+msgstr "Verde scuro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Turquoise"
+msgstr "Turchese"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Light blue"
+msgstr "Azzurro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Dark blue"
+msgstr "Blu scuro"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Violet"
+msgstr "Viola"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Magenta"
+msgstr "Magenta"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Pink"
+msgstr "Rosa"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Beige"
+msgstr "Beige"
+
+#: src/slic3r-shared/src/Slic3r/App/Yoga/ColorPicker.cpp
+msgid "Back to palette"
+msgstr "Torna alla palette"
